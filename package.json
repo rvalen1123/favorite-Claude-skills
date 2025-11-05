@@ -1,0 +1,29 @@
+{
+  "name": "favorite-claude-skills",
+  "version": "1.0.0",
+  "description": "A curated collection of Claude AI skills, prompts, and techniques",
+  "main": "index.js",
+  "scripts": {
+    "generate-toc": "node index.js",
+    "lint": "node scripts/skill-linter.js",
+    "validate": "node scripts/markdown-validator.js",
+    "check": "npm run lint && npm run validate",
+    "update-docs": "npm run check && npm run generate-toc"
+  },
+  "keywords": [
+    "claude",
+    "ai",
+    "skills",
+    "prompts",
+    "documentation"
+  ],
+  "author": "favorite-Claude-skills contributors",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rvalen1123/favorite-Claude-skills.git"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

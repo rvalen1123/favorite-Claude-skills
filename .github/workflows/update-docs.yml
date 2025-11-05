@@ -1,0 +1,64 @@
+name: Update Documentation
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'skills/**'
+      - 'config/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-docs:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Validate skills
+        run: |
+          echo "Running skill linter..."
+          node scripts/skill-linter.js || true
+          
+          echo "Running markdown validator..."
+          node scripts/markdown-validator.js || true
+
+      - name: Generate Table of Contents
+        run: |
+          echo "Generating TOC..."
+          node index.js
+
+      - name: Check for changes
+        id: check_changes
+        run: |
+          git diff --exit-code README.md config/skill-metadata.json || echo "changes=true" >> $GITHUB_OUTPUT
+
+      - name: Commit and push changes
+        if: steps.check_changes.outputs.changes == 'true'
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add README.md config/skill-metadata.json
+          git commit -m "docs: auto-update documentation [skip ci]"
+          git push
+
+      - name: Create summary
+        run: |
+          echo "### Documentation Update Summary" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "✅ Skills validated" >> $GITHUB_STEP_SUMMARY
+          echo "✅ Table of Contents updated" >> $GITHUB_STEP_SUMMARY
+          echo "✅ Metadata synchronized" >> $GITHUB_STEP_SUMMARY

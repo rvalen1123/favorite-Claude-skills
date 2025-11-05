@@ -1,0 +1,78 @@
+{
+  "categories": {
+    "scientific": {
+      "name": "Scientific",
+      "description": "Skills related to scientific research, analysis, and methodology",
+      "icon": "🔬",
+      "examples": [
+        "Data analysis and statistics",
+        "Research methodology",
+        "Scientific writing",
+        "Experimental design"
+      ]
+    },
+    "technical": {
+      "name": "Technical",
+      "description": "Skills related to programming, software development, and technical problem-solving",
+      "icon": "💻",
+      "examples": [
+        "Code generation and review",
+        "Debugging and troubleshooting",
+        "API design",
+        "System architecture"
+      ]
+    },
+    "business": {
+      "name": "Business",
+      "description": "Skills related to business operations, strategy, and communication",
+      "icon": "💼",
+      "examples": [
+        "Business planning",
+        "Market analysis",
+        "Professional communication",
+        "Project management"
+      ]
+    },
+    "creative": {
+      "name": "Creative",
+      "description": "Skills related to creative writing, design, and content creation",
+      "icon": "🎨",
+      "examples": [
+        "Creative writing",
+        "Content strategy",
+        "Brainstorming",
+        "Storytelling"
+      ]
+    }
+  },
+  "metadata": {
+    "version": "1.0.0",
+    "lastUpdated": "2025-11-05",
+    "totalSkills": 0,
+    "contributors": []
+  },
+  "tags": {
+    "common": [
+      "beginner",
+      "intermediate",
+      "advanced",
+      "quick-reference",
+      "tutorial",
+      "best-practices"
+    ],
+    "technical": [
+      "programming",
+      "debugging",
+      "testing",
+      "deployment",
+      "api",
+      "database"
+    ],
+    "workflow": [
+      "automation",
+      "productivity",
+      "collaboration",
+      "documentation"
+    ]
+  }
+}
